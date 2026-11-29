@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowUpRight, CheckCircle, Github, X, ZoomIn } from 'lucide-react';
@@ -14,7 +14,17 @@ interface ProjectCardProps {
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   const { ref, inView } = useInView({ threshold: 0.12, triggerOnce: true });
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const isEven = index % 2 === 0;
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen]);
 
   return (
     <motion.article
@@ -44,35 +54,44 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         whileHover={{ scale: 1.01 }}
       >
         {/* Clickable image with zoom hint */}
-        <button
-          onClick={() => setLightboxOpen(true)}
-          className="group relative block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
-          aria-label={`Zoom ${project.title} screenshot`}
-        >
-          <img
-            src={project.image}
-            alt={`${project.title} preview`}
-            className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
-            loading="lazy"
-          />
-          {/* Hover zoom overlay */}
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/0 transition-colors duration-300 group-hover:bg-slate-950/25">
-            <span className="flex translate-y-2 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              <ZoomIn className="h-3.5 w-3.5 text-blue-600" />
-              Click to zoom
+        {imgError ? (
+          <div className="flex min-h-[240px] flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/50 to-slate-100 p-8 text-center">
+            <span className="mb-2 rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700">
+              Project {project.number}
             </span>
+            <p className="text-lg font-bold text-slate-800">{project.title}</p>
+            <p className="mt-1 text-sm text-slate-500">{project.tagline}</p>
           </div>
-        </button>
-
-        {/* Project number badge */}
-        <div className="absolute left-4 top-4 rounded-md bg-white px-3 py-1 text-xs font-bold text-slate-700 shadow-sm border border-slate-100 pointer-events-none">
-          Project {project.number}
-        </div>
+        ) : (
+          <button
+            onClick={() => setLightboxOpen(true)}
+            className="group relative block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2"
+            aria-label={`Zoom ${project.title} screenshot`}
+          >
+            <img
+              src={project.image}
+              alt={`${project.title} preview`}
+              className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
+              loading="lazy"
+              onError={() => setImgError(true)}
+            />
+            {/* Hover zoom overlay */}
+            <div className="absolute inset-0 flex items-center justify-center bg-slate-950/0 transition-colors duration-300 group-hover:bg-slate-950/25">
+              <span className="flex translate-y-2 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <ZoomIn className="h-3.5 w-3.5 text-blue-600" />
+                Click to zoom
+              </span>
+            </div>
+          </button>
+        )}
 
         {/* Lightbox */}
         <AnimatePresence>
-          {lightboxOpen && (
+          {lightboxOpen && !imgError && (
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${project.title} screenshot preview`}
               className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -113,15 +132,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
 
       {/* ── Content ── */}
       <div className={`${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-        {/* Tagline */}
-        <motion.p
-          className="section-label mb-3"
+        {/* Project badge & Tagline */}
+        <motion.div
+          className="mb-3 flex flex-wrap items-center gap-2.5"
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.4, delay: 0.1 }}
         >
-          {project.tagline}
-        </motion.p>
+          <span className="rounded-md border border-blue-100 bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-700">
+            Project {project.number}
+          </span>
+          <p className="section-label">
+            {project.tagline}
+          </p>
+        </motion.div>
 
         {/* Title */}
         <motion.h3

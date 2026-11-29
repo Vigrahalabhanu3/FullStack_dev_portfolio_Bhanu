@@ -51,23 +51,23 @@ function PortfolioPage() {
         style={{ visibility: portfolioVisible ? 'visible' : 'hidden' }}
       >
         <Layout>
-          <section id="home" className="min-h-screen">
+          <section id="home" className="min-h-screen scroll-mt-20">
             <Home />
           </section>
           <TechMarquee />
-          <section id="about">
+          <section id="about" className="scroll-mt-20">
             <About />
           </section>
-          <section id="skills" className="bg-slate-50/60">
+          <section id="skills" className="scroll-mt-20 bg-slate-50/60">
             <Skills />
           </section>
-          <section id="projects">
+          <section id="projects" className="scroll-mt-20">
             <Projects />
           </section>
-          <section id="achievements" className="bg-slate-50/60">
+          <section id="achievements" className="scroll-mt-20 bg-slate-50/60">
             <Achievements />
           </section>
-          <section id="contact">
+          <section id="contact" className="scroll-mt-20">
             <Contact />
           </section>
         </Layout>

@@ -12,20 +12,31 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   
   useEffect(() => {
     const handleScroll = () => {
-      const sections = document.querySelectorAll('section');
+      const sections = document.querySelectorAll<HTMLElement>('main > section[id]');
+      if (!sections.length) return;
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        const lastId = sections[sections.length - 1].id;
+        if (lastId) setActiveSection(lastId);
+        return;
+      }
+
       const scrollPosition = window.scrollY + window.innerHeight / 3;
-      
-      sections.forEach(section => {
+
+      sections.forEach((section) => {
         const sectionTop = section.offsetTop;
         const sectionHeight = section.offsetHeight;
-        
+
         if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
           setActiveSection(section.id);
         }
       });
     };
-    
-    window.addEventListener('scroll', handleScroll);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 

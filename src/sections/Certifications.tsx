@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Award, Calendar, ChevronDown, ExternalLink, X } from "lucide-react";
@@ -141,6 +141,15 @@ export default function Certifications() {
         triggerOnce: true,
     });
 
+    useEffect(() => {
+        if (!selectedCert) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setSelectedCert(null);
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [selectedCert]);
+
     const years = ["All", ...Array.from(new Set(certifications.map((c) => c.year)))];
     const filteredCerts =
         filterYear === "All"
@@ -204,35 +213,32 @@ export default function Certifications() {
                 </motion.div>
 
                 <motion.div
-                    layout
+                    key={filterYear}
                     className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
                     initial="hidden"
                     animate={inView ? "visible" : "hidden"}
                 >
-                    <AnimatePresence mode="popLayout">
-                        {filteredCerts.map((cert, i) => (
-                            <motion.article
-                                key={cert.title}
-                                custom={i}
-                                variants={cardVariants}
-                                initial="hidden"
-                                animate="visible"
-                                exit={{ opacity: 0, y: 24, scale: 0.96, transition: { duration: 0.2 } }}
-                                whileHover={{ y: -10 }}
-                                onClick={() => setSelectedCert(cert)}
-                                className="cert-card group cursor-pointer"
-                                layout
-                            >
-                                <div className="relative h-44 overflow-hidden bg-slate-100 sm:h-52">
-                                    <motion.img
-                                        src={cert.image}
-                                        alt={cert.title}
-                                        className="h-full w-full object-cover"
-                                        initial={{ scale: 1.04 }}
-                                        animate={{ scale: 1 }}
-                                        whileHover={{ scale: 1.08 }}
-                                        transition={{ duration: 0.6, ease: "easeOut" }}
-                                    />
+                    {filteredCerts.map((cert, i) => (
+                        <motion.article
+                            key={cert.title}
+                            custom={i}
+                            variants={cardVariants}
+                            initial="hidden"
+                            animate="visible"
+                            whileHover={{ y: -10 }}
+                            onClick={() => setSelectedCert(cert)}
+                            className="cert-card group cursor-pointer"
+                        >
+                            <div className="relative h-44 overflow-hidden bg-slate-50 p-2 sm:h-52">
+                                <motion.img
+                                    src={cert.image}
+                                    alt={cert.title}
+                                    className="h-full w-full object-contain"
+                                    initial={{ scale: 1.02 }}
+                                    animate={{ scale: 1 }}
+                                    whileHover={{ scale: 1.05 }}
+                                    transition={{ duration: 0.45, ease: "easeOut" }}
+                                />
                                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
                                     <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm backdrop-blur">
                                         <Calendar className="h-3.5 w-3.5 text-blue-600" />
@@ -269,13 +275,15 @@ export default function Certifications() {
                                 </div>
                             </motion.article>
                         ))}
-                    </AnimatePresence>
                 </motion.div>
             </div>
 
             <AnimatePresence>
                 {selectedCert && (
                     <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={selectedCert.title}
                         className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 px-4 py-8"
                         variants={modalBackdrop}
                         initial="hidden"

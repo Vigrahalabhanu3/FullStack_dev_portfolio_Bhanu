@@ -3,11 +3,9 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SectionTitle from '../components/SectionTitle';
 import { ArrowRight, Github, Linkedin, Mail, MapPin, Phone, Send, Twitter } from 'lucide-react';
-import emailjs from '@emailjs/browser';
+import ContactSubmissionTracker, { SubmissionPhase } from '../components/ContactSubmissionTracker';
 
-const SERVICE_ID = 'service_86238my';
-const TEMPLATE_ID = 'template_vgryewi';
-const USER_ID = '5Chut7FuFRfrhyX6Z';
+const WEBHOOK_URL = 'https://hook.eu1.make.com/4lqtnlc1yq7hlfvmdc76udlop9hrt48y';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -16,38 +14,132 @@ const Contact: React.FC = () => {
     subject: '',
     message: '',
   });
+  const [errors, setErrors] = useState<Partial<Record<'name' | 'email' | 'subject' | 'message', string>>>({});
   const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [phase, setPhase] = useState<SubmissionPhase>('idle');
+  const [lastSenderName, setLastSenderName] = useState('');
+  const [serverMessage, setServerMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (status !== 'idle') setStatus('idle');
+    if (errors[name as keyof typeof errors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+    if (phase === 'completed' || phase === 'error') {
+      setPhase('idle');
+    }
+  };
+
+  const validate = () => {
+    const nextErrors: Partial<Record<'name' | 'email' | 'subject' | 'message', string>> = {};
+    if (!formData.name.trim()) nextErrors.name = 'Please enter your name.';
+    if (!formData.email.trim()) {
+      nextErrors.email = 'Please enter your email address.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (!formData.subject.trim()) nextErrors.subject = 'Please enter a subject.';
+    if (!formData.message.trim()) nextErrors.message = 'Please enter a message.';
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const sendPayload = async (payload: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }) => {
+    setSending(true);
+    setErrorMessage('');
+    setServerMessage('');
+    setLastSenderName(payload.name);
+    setPhase('step1');
+
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    try {
+      await wait(350);
+      setPhase('step2');
+
+      const response = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const rawText = await response.text();
+      let parsed: { success?: boolean; message?: string; error?: string } | null = null;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch {
+        parsed = null;
+      }
+
+      if (response.status !== 200) {
+        const apiError =
+          parsed?.message ||
+          parsed?.error ||
+          (rawText ? rawText.slice(0, 140) : '') ||
+          `Server returned status ${response.status}`;
+        throw new Error(`Request failed (${response.status}): ${apiError}`);
+      }
+
+      if (!parsed || parsed.success !== true) {
+        throw new Error(
+          parsed?.message ||
+            parsed?.error ||
+            'Unexpected response from server. Message delivery could not be confirmed.',
+        );
+      }
+
+      setServerMessage(
+        parsed.message || 'Your message has been sent successfully. Thank you for contacting me!',
+      );
+      setPhase('step3');
+      await wait(400);
+
+      // Clear the form only after confirmed 200 + success: true
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setErrors({});
+      setPhase('completed');
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not reach the server. Please check your connection and retry.',
+      );
+      setPhase('error');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSending(true);
-    setStatus('idle');
-    try {
-      await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-        },
-        USER_ID,
-      );
-      setStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch {
-      setStatus('error');
-    }
-    setSending(false);
+    if (!validate()) return;
+
+    await sendPayload({
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim(),
+    });
+  };
+
+  const handleRetry = async () => {
+    if (!validate()) return;
+    await sendPayload({
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      subject: formData.subject.trim(),
+      message: formData.message.trim(),
+    });
   };
 
   const contactInfo = [
@@ -109,30 +201,37 @@ const Contact: React.FC = () => {
 
           <form onSubmit={handleSubmit} noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
-              {fields.map((field, index) => (
-                <motion.div
-                  key={field.id}
-                  className={field.id === 'subject' ? 'sm:col-span-2' : ''}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: index * 0.07 + 0.1, duration: 0.4 }}
-                >
-                  <label htmlFor={field.id} className="mb-1.5 block text-sm font-medium text-slate-700">
-                    {field.label}
-                  </label>
-                  <input
-                    type={field.type}
-                    id={field.id}
-                    name={field.id}
-                    value={formData[field.id as keyof typeof formData]}
-                    onChange={handleChange}
-                    required
-                    className="contact-input"
-                    placeholder={field.placeholder}
-                    autoComplete={field.id === 'email' ? 'email' : field.id === 'name' ? 'name' : 'off'}
-                  />
-                </motion.div>
-              ))}
+              {fields.map((field, index) => {
+                const fieldError = errors[field.id as keyof typeof errors];
+                return (
+                  <motion.div
+                    key={field.id}
+                    className={field.id === 'subject' ? 'sm:col-span-2' : ''}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={inView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ delay: index * 0.07 + 0.1, duration: 0.4 }}
+                  >
+                    <label htmlFor={field.id} className="mb-1.5 block text-sm font-medium text-slate-700">
+                      {field.label}
+                    </label>
+                    <input
+                      type={field.type}
+                      id={field.id}
+                      name={field.id}
+                      value={formData[field.id as keyof typeof formData]}
+                      onChange={handleChange}
+                      required
+                      aria-invalid={Boolean(fieldError)}
+                      className={`contact-input ${fieldError ? 'border-red-400 focus:border-red-500' : ''}`}
+                      placeholder={field.placeholder}
+                      autoComplete={field.id === 'email' ? 'email' : field.id === 'name' ? 'name' : 'off'}
+                    />
+                    {fieldError && (
+                      <p className="mt-1 text-xs font-medium text-red-600">{fieldError}</p>
+                    )}
+                  </motion.div>
+                );
+              })}
             </div>
 
             <motion.div
@@ -151,35 +250,32 @@ const Contact: React.FC = () => {
                 onChange={handleChange}
                 required
                 rows={5}
-                className="contact-input resize-none"
+                aria-invalid={Boolean(errors.message)}
+                className={`contact-input resize-none ${errors.message ? 'border-red-400 focus:border-red-500' : ''}`}
                 placeholder="Tell me about your project or idea..."
               />
+              {errors.message && (
+                <p className="mt-1 text-xs font-medium text-red-600">{errors.message}</p>
+              )}
             </motion.div>
-
-            {status !== 'idle' && (
-              <motion.p
-                className={`mt-4 rounded-lg px-4 py-3 text-sm font-medium ${
-                  status === 'success'
-                    ? 'bg-emerald-50 text-emerald-700'
-                    : 'bg-red-50 text-red-700'
-                }`}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
-                {status === 'success'
-                  ? "✓ Message sent! I'll get back to you soon."
-                  : '✕ Something went wrong. Please try again.'}
-              </motion.p>
-            )}
 
             <button
               type="submit"
               className="blue-button mt-5 w-full disabled:cursor-not-allowed disabled:opacity-60"
               disabled={sending}
             >
-              {sending ? 'Sending...' : 'Send Message'}
+              {sending ? 'Sending Message...' : 'Send Message'}
               <ArrowRight className="h-4 w-4" />
             </button>
+
+            <ContactSubmissionTracker
+              phase={phase}
+              senderName={lastSenderName}
+              serverMessage={serverMessage}
+              errorMessage={errorMessage}
+              onClose={() => setPhase('idle')}
+              onRetry={handleRetry}
+            />
           </form>
         </motion.div>
 

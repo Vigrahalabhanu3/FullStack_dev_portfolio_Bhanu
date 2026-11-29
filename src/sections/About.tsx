@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SectionTitle from '../components/SectionTitle';
@@ -13,6 +13,15 @@ const About: React.FC = () => {
     threshold: 0.1,
     triggerOnce: true,
   });
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen]);
 
   const stats = [
     { number: '5+', text: 'Projects Built' },
@@ -163,6 +172,9 @@ const About: React.FC = () => {
       <AnimatePresence>
         {lightboxOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Developer workspace preview"
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

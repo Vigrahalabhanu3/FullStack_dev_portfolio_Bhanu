@@ -64,27 +64,27 @@ const BUILD_ITEMS = [
   { Icon: LayersIcon,  label: 'Full-Stack Applications' },
   { Icon: SparkleIcon, label: 'AI Applications'         },
   { Icon: LinkIcon,    label: 'REST APIs'                },
-  { Icon: ShopIcon,    label: 'E-Commerce Platforms'     },
-  { Icon: DbIcon,      label: 'Database Systems'         },
-  { Icon: CloudIcon,   label: 'Cloud Applications'       },
+  { Icon: ShopIcon,    label: 'JWT Authentication'       },
+  { Icon: DbIcon,      label: 'MongoDB Schemas'          },
+  { Icon: CloudIcon,   label: 'Cloud Deployments'        },
   { Icon: ToolIcon,    label: 'Developer Tools'          },
   { Icon: DeviceIcon,  label: 'Responsive Web Apps'      },
 ] as const;
 
 /* ── Track 2 — Technologies ──────────────────────────────────── */
 const TECH_ITEMS = [
-  { mark: 'JS',  label: 'JavaScript'  },
-  { mark: '⚛',  label: 'React'       },
-  { mark: '▲',  label: 'Node.js'     },
-  { mark: '∞',  label: 'Express'     },
-  { mark: 'Jv', label: 'Java'        },
-  { mark: '⚙',  label: 'Spring Boot' },
-  { mark: '⊗',  label: 'MySQL'       },
-  { mark: '◈',  label: 'PostgreSQL'  },
-  { mark: '⌥',  label: 'Git'         },
-  { mark: '◉',  label: 'GitHub'      },
-  { mark: '⤷',  label: 'REST API'    },
-  { mark: '☁',  label: 'AWS'         },
+  { mark: 'JS',  label: 'JavaScript'   },
+  { mark: 'TS',  label: 'TypeScript'   },
+  { mark: '⚛',   label: 'React'        },
+  { mark: '▲',   label: 'Node.js'      },
+  { mark: '∞',   label: 'Express'      },
+  { mark: '◈',   label: 'MongoDB'      },
+  { mark: '✦',   label: 'Tailwind CSS' },
+  { mark: '◎',   label: 'OpenAI API'   },
+  { mark: '⌥',   label: 'Git'          },
+  { mark: '◉',   label: 'GitHub'       },
+  { mark: '⤷',   label: 'REST API'     },
+  { mark: '⚡',  label: 'Postman'      },
 ] as const;
 
 const SEP = '✦';

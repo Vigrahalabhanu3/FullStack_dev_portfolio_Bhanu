@@ -64,7 +64,7 @@ const Home: React.FC = () => {
         >
           Bhanu
           <br />
-          Prasad Vighrahala
+          Prasad Vigrahala
         </motion.h1>
 
         <motion.p

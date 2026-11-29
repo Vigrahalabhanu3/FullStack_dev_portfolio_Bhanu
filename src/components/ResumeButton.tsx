@@ -14,15 +14,22 @@ const ResumeButton: React.FC = () => {
   const [downloaded, setDownloaded] = useState(false);
   const confirmTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleDownload = useCallback(() => {
-    // Programmatic download — no new tab, no navigation
-    const a = document.createElement('a');
-    a.href = RESUME_URL;
-    a.download = RESUME_FILENAME;
-    a.rel = 'noopener noreferrer';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+  const handleDownload = useCallback(async () => {
+    try {
+      const response = await fetch(RESUME_URL, { mode: 'cors' });
+      if (!response.ok) throw new Error('Resume fetch failed');
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = RESUME_FILENAME;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    } catch {
+      window.open(RESUME_URL, '_blank', 'noopener,noreferrer');
+    }
 
     // Show confirmation
     setDownloaded(true);
