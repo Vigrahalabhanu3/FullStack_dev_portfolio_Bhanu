@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ArrowUpRight, CheckCircle, Github, X, ZoomIn } from 'lucide-react';
@@ -19,11 +20,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
 
   useEffect(() => {
     if (!lightboxOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lightboxOpen]);
 
   return (
@@ -85,49 +91,53 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           </button>
         )}
 
-        {/* Lightbox */}
-        <AnimatePresence>
-          {lightboxOpen && !imgError && (
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={`${project.title} screenshot preview`}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setLightboxOpen(false)}
-            >
-              <motion.div
-                className="relative max-h-[92vh] w-full max-w-5xl"
-                initial={{ scale: 0.88, opacity: 0, y: 24 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.9, opacity: 0, y: 16 }}
-                transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <img
-                  src={project.image}
-                  alt={`${project.title} — full size`}
-                  className="h-auto max-h-[88vh] w-full rounded-2xl object-contain shadow-2xl"
-                />
-                {/* Title pill */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-slate-800 shadow backdrop-blur-sm whitespace-nowrap">
-                  {project.title}
-                </div>
-                {/* Close */}
-                <button
+        {/* Lightbox rendered in document.body so parent transform/overflow-hidden never traps fixed positioning */}
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <AnimatePresence>
+              {lightboxOpen && !imgError && (
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={`${project.title} screenshot preview`}
+                  className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
                   onClick={() => setLightboxOpen(false)}
-                  className="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg transition-colors hover:bg-red-50 hover:text-red-600"
-                  aria-label="Close"
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              </motion.div>
-            </motion.div>
+                  <motion.div
+                    className="relative max-h-[92vh] w-full max-w-5xl"
+                    initial={{ scale: 0.88, opacity: 0, y: 24 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    exit={{ scale: 0.9, opacity: 0, y: 16 }}
+                    transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <img
+                      src={project.image}
+                      alt={`${project.title} — full size`}
+                      className="h-auto max-h-[88vh] w-full rounded-2xl object-contain shadow-2xl"
+                    />
+                    {/* Title pill */}
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-slate-800 shadow backdrop-blur-sm">
+                      {project.title}
+                    </div>
+                    {/* Close */}
+                    <button
+                      onClick={() => setLightboxOpen(false)}
+                      className="absolute -right-2 -top-2 flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg transition-colors hover:bg-red-50 hover:text-red-600 sm:-right-3 sm:-top-3"
+                      aria-label="Close"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>,
+            document.body,
           )}
-        </AnimatePresence>
       </motion.div>
 
       {/* ── Content ── */}
