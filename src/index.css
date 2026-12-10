@@ -743,3 +743,148 @@
     opacity: 1 !important;
   }
 }
+
+/* Credential constellation */
+.credential-universe { position: relative; width: clamp(280px, 35vw, 440px); aspect-ratio: 1; margin: 28px 0; isolation: isolate; }
+.credential-portrait { position: absolute; inset: 18%; border-radius: 50%; overflow: hidden; border: 7px solid white; box-shadow: 0 0 0 1px #dbeafe, 0 18px 65px #2563eb24; }
+.credential-orbit-ring { position: absolute; inset: 5%; border: 1px dashed #bfdbfe; border-radius: 50%; background: radial-gradient(circle, transparent 50%, #eff6ff80 72%, transparent 73%); z-index: -1; }
+.credential-orbit-ring-inner { inset: 12%; border-style: solid; border-color: #e2e8f0; }
+.credential-satellite { position: absolute; inset: 0; pointer-events: none; animation: credential-orbit 48s linear infinite; }
+.credential-badge { position: absolute; top: 5%; left: 50%; width: 142px; margin-left: -71px; display: flex; align-items: center; gap: 7px; padding: 9px 10px; border: 1px solid #dbeafe; border-radius: 14px; background: #fffffff5; box-shadow: 0 5px 20px #0f172a0c; text-align: left; pointer-events: auto; animation: credential-counter-orbit 48s linear infinite; }
+.credential-badge strong { display: block; font-size: 11px; line-height: 1.3; color: #1e293b; }
+.credential-badge small { display: block; margin-top: 3px; font-size: 9px; color: #047857; }
+.credential-universe:hover .credential-satellite, .credential-universe:hover .credential-badge, .credential-universe:focus-within .credential-satellite, .credential-universe:focus-within .credential-badge { animation-play-state: paused; }
+.credential-availability { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 7px 14px; border: 1px solid #d1fae5; border-radius: 999px; background: white; color: #047857; font-size: 11px; font-weight: 600; }
+.credential-availability span { display: inline-block; width: 6px; height: 6px; margin-right: 6px; background: #34d399; border-radius: 50%; }
+.credential-dialog { width: min(640px, calc(100% - 32px)); max-height: 85dvh; padding: 0; border: 1px solid #e2e8f0; border-radius: 22px; box-shadow: 0 24px 100px #0f172a30; overscroll-behavior: contain; }
+.credential-dialog::backdrop { background: #0f172a99; backdrop-filter: blur(5px); }
+body:has(.credential-dialog[open]) { overflow: hidden; }
+@keyframes credential-orbit { to { transform: rotate(360deg); } }
+@keyframes credential-counter-orbit { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .credential-satellite:nth-of-type(4) { transform: rotate(0deg); }
+  .credential-satellite:nth-of-type(5) { transform: rotate(90deg); }
+  .credential-satellite:nth-of-type(6) { transform: rotate(180deg); }
+  .credential-satellite:nth-of-type(7) { transform: rotate(270deg); }
+  .credential-satellite:nth-of-type(5) .credential-badge { transform: rotate(-90deg); }
+  .credential-satellite:nth-of-type(6) .credential-badge { transform: rotate(-180deg); }
+  .credential-satellite:nth-of-type(7) .credential-badge { transform: rotate(-270deg); }
+  .credential-satellite, .credential-badge { animation: none !important; }
+}
+
+/* Keep the complete satellite path outside the portrait. */
+.credential-universe { width: min(360px, calc(100vw - 40px)); margin: 40px auto 56px; }
+.credential-portrait { inset: 20%; border-width: 6px; }
+.credential-orbit-ring { inset: 5%; }
+.credential-orbit-ring-inner { inset: 14%; }
+.credential-badge { top: 0; width: 44px; height: 44px; margin-left: -22px; padding: 11px; border-radius: 50%; justify-content: center; }
+.credential-badge > span { display: none; }
+.credential-availability { bottom: -28px; font-size: 12px; }
+@media (min-width: 640px) {
+  .credential-universe { width: 500px; }
+  .credential-portrait { inset: 20%; }
+  .credential-badge { width: 128px; height: auto; min-height: 64px; margin-left: -64px; border-radius: 16px; padding: 9px; }
+  .credential-badge > span { display: block; min-width: 0; flex: 1; }
+}
+@media (min-width: 1024px) {
+  .credential-universe { width: clamp(440px, 40vw, 520px); }
+  .credential-portrait { inset: 22%; }
+}
+footer a[aria-label], #home a[aria-label] { min-width: 44px; min-height: 44px; }
+#contact a { overflow-wrap: anywhere; }
+#contact input, #contact textarea { min-width: 0; }
+.skill-card { position: relative; overflow: hidden; }
+.skill-card::after { content: ''; position: absolute; inset: auto 20px 0; height: 2px; background: linear-gradient(90deg, #2563eb, #34d399); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.skill-card:hover::after { transform: scaleX(1); }
+.skill-card:hover .skill-icon { transform: rotate(-8deg) scale(1.08); }
+.skill-icon { transition: transform .25s ease; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .credential-universe { width: 460px; }
+  .credential-portrait { inset: 18%; }
+  .credential-badge { width: 44px; height: 44px; margin-left: -22px; padding: 11px; border-radius: 50%; }
+  .credential-badge > span { display: none; }
+}
+@media (min-width: 1280px) {
+  .credential-universe { width: 540px; }
+  .credential-portrait { inset: 20%; }
+}
+
+/* Badge labels wrap within the card, including narrow tablet layouts. */
+.credential-badge { box-sizing: border-box; }
+.credential-badge strong, .credential-badge small { max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.credential-badge svg { flex: 0 0 20px; }
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1279px) {
+  .credential-badge { min-height: 44px; }
+}
+
+.smart-skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
+.smart-skill-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid #e2e8f0; border-radius: 22px; background: linear-gradient(145deg, #fff 65%, #f8fafc); box-shadow: 0 3px 12px #0f172a03; transition: border-color .25s, box-shadow .25s; }
+.smart-skill-card:hover { border-color: var(--skill-accent); box-shadow: 0 16px 35px #0f172a0b; }
+.smart-skill-logo { display: grid; place-items: center; width: 52px; height: 52px; flex-shrink: 0; border: 1px solid #e2e8f0; border-radius: 15px; background: white; box-shadow: 0 3px 8px #0f172a04; }
+.smart-skill-logo img { width: 32px; height: 32px; object-fit: contain; }
+.smart-skill-textmark { display: grid; place-items: center; height: 52px; padding: 0 12px; border: 1px solid #dbeafe; border-radius: 15px; color: #2563eb; font-size: 12px; font-weight: 800; letter-spacing: .06em; background: #eff6ff; }
+.smart-skill-meter { height: 5px; border-radius: 99px; overflow: hidden; background: #e2e8f0; }
+.smart-skill-meter > div { height: 100%; border-radius: inherit; background: var(--skill-accent); }
+
+/* Compact, stationary skill strips. */
+.smart-skills-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 12px; }
+.smart-skill-card { flex-direction: row; align-items: center; gap: 12px; min-height: 76px; padding: 12px 14px; border-radius: 14px; background: white; }
+.skill-circle { position: relative; width: 42px; height: 42px; flex: 0 0 42px; }
+.skill-circle svg { display: block; width: 100%; height: 100%; }
+.skill-circle > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #334155; font-variant-numeric: tabular-nums; }
+.skill-circle small { font-size: 8px; margin-left: 1px; }
+
+/* Contact form first, with a separate aligned details card below. */
+.contact-modern-shell { display: flex; flex-direction: column; gap: 24px; max-width: 860px; margin-inline: auto; }
+.contact-modern-form, .contact-modern-aside { min-width: 0; padding: clamp(22px, 4vw, 36px); border: 1px solid #e2e8f0; border-radius: 20px; background: #fff; box-shadow: 0 4px 24px #0f172a04; }
+.contact-modern-form > .mb-6 { padding-bottom: 20px; border-bottom: 1px solid #f1f5f9; }
+.contact-modern-form .contact-input { width: 100%; padding: 13px 15px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; transition: border-color .2s, box-shadow .2s; }
+.contact-modern-form .contact-input:focus { outline: none; border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px #2563eb12; }
+.contact-modern-form .contact-input[aria-invalid="true"] { border-color: #ef4444; }
+.contact-modern-form textarea.contact-input { min-height: 140px; resize: vertical; }
+.contact-modern-form button[type="submit"] { width: 100%; min-height: 48px; border-radius: 10px; }
+.contact-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid #d1fae5; border-radius: 99px; color: #047857; background: #ecfdf5; font-size: 11px; }
+.contact-status > span { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+.contact-modern-details > h3 { margin: 16px 0 8px; }
+.contact-modern-details > p { margin-bottom: 24px; max-width: 580px; }
+.contact-modern-details > .space-y-4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.contact-modern-details > .space-y-4 > * { margin-top: 0; }
+.contact-modern-detail { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.contact-detail-icon { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 10px; background: #eff6ff; border: 1px solid #dbeafe; }
+.contact-detail-icon svg { color: #2563eb; }
+.contact-modern-detail p, .contact-modern-detail a { overflow-wrap: anywhere; }
+.contact-modern-socials { margin-top: 26px; padding-top: 22px; border-top: 1px solid #e2e8f0; }
+.contact-modern-socials h4 { color: #64748b; font-size: 10px; margin-bottom: 12px; }
+.contact-social-link { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #e2e8f0; border-radius: 11px; color: #475569; background: white; transition: background .2s, color .2s; }
+.contact-social-link:hover { color: #2563eb; background: #eff6ff; }
+@media (max-width: 767px) {
+  .contact-modern-details > .space-y-4 { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .contact-modern-detail { align-items: center; }
+}
+
+/* Unified contact card with two balanced columns. */
+.contact-modern-shell { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); max-width: 1120px; gap: 0; border: 1px solid #e2e8f0; border-radius: 24px; overflow: hidden; background: white; box-shadow: 0 8px 40px #0f172a05; }
+.contact-modern-form, .contact-modern-aside { border: none; border-radius: 0; box-shadow: none; padding: clamp(24px, 3vw, 36px); }
+.contact-modern-aside { border-left: 1px solid #f1f5f9; background: #fcfdff; }
+.contact-modern-details > .space-y-4 { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.contact-modern-detail { align-items: center; }
+.contact-modern-form .contact-input { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.contact-modern-form label { transition: color .2s ease, transform .2s ease; transform-origin: left; }
+.contact-modern-form form > div > div:focus-within > label, .contact-modern-form form > div:focus-within > label { color: #2563eb; transform: translateX(2px); }
+.contact-modern-form .contact-input:focus { box-shadow: 0 0 0 4px #2563eb0d, 0 3px 10px #0f172a05; }
+.contact-modern-form .contact-input:not(:placeholder-shown):not(:focus) { background: #fff; border-color: #cbd5e1; }
+@media (max-width: 767px) {
+  .contact-modern-shell { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  .contact-modern-aside { border-left: none; border-top: 1px solid #f1f5f9; }
+}
+
+/* Readable text-only orbit tags at every screen size. */
+.credential-badge { width: 100px; height: auto; min-height: 30px; margin-left: -50px; padding: 7px 9px; border-radius: 999px; gap: 0; }
+.credential-badge > svg { display: none; }
+.credential-badge > span { display: block; min-width: 0; flex: 1; text-align: center; }
+.credential-badge strong { font-size: 10px; font-weight: 600; white-space: nowrap; overflow-wrap: normal; }
+.credential-badge small { display: none; }
+.credential-portrait { inset: 22%; }
+@media (min-width: 640px) { .credential-portrait { inset: 20%; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .credential-portrait { inset: 18%; } }
+@media (max-width: 639px) { .credential-badge { width: 90px; margin-left: -45px; } }

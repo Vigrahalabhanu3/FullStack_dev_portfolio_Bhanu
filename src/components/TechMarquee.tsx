@@ -1,3 +1,4 @@
+import { Code2, FileCode2, Atom, Server, Database, Wind, Sparkles, GitBranch, Github, Network, Send, ShieldCheck } from 'lucide-react';
 import React, { useEffect, useRef } from 'react';
 
 /* ── Inline SVG Icons (stroke-based, 13×13) ─────────────────── */
@@ -20,14 +21,6 @@ const LinkIcon = () => (
     strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-  </svg>
-);
-const ShopIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-    <line x1="3" y1="6" x2="21" y2="6" />
-    <path d="M16 10a4 4 0 0 1-8 0" />
   </svg>
 );
 const DbIcon = () => (
@@ -64,7 +57,7 @@ const BUILD_ITEMS = [
   { Icon: LayersIcon,  label: 'Full-Stack Applications' },
   { Icon: SparkleIcon, label: 'AI Applications'         },
   { Icon: LinkIcon,    label: 'REST APIs'                },
-  { Icon: ShopIcon,    label: 'JWT Authentication'       },
+  { Icon: ShieldCheck,    label: 'JWT Authentication'       },
   { Icon: DbIcon,      label: 'MongoDB Schemas'          },
   { Icon: CloudIcon,   label: 'Cloud Deployments'        },
   { Icon: ToolIcon,    label: 'Developer Tools'          },
@@ -73,18 +66,18 @@ const BUILD_ITEMS = [
 
 /* ── Track 2 — Technologies ──────────────────────────────────── */
 const TECH_ITEMS = [
-  { mark: 'JS',  label: 'JavaScript'   },
-  { mark: 'TS',  label: 'TypeScript'   },
-  { mark: '⚛',   label: 'React'        },
-  { mark: '▲',   label: 'Node.js'      },
-  { mark: '∞',   label: 'Express'      },
-  { mark: '◈',   label: 'MongoDB'      },
-  { mark: '✦',   label: 'Tailwind CSS' },
-  { mark: '◎',   label: 'OpenAI API'   },
-  { mark: '⌥',   label: 'Git'          },
-  { mark: '◉',   label: 'GitHub'       },
-  { mark: '⤷',   label: 'REST API'     },
-  { mark: '⚡',  label: 'Postman'      },
+  { Icon: Code2,  label: 'JavaScript'   },
+  { Icon: FileCode2,  label: 'TypeScript'   },
+  { Icon: Atom,   label: 'React'        },
+  { Icon: Server,   label: 'Node.js'      },
+  { Icon: Server,   label: 'Express'      },
+  { Icon: Database,   label: 'MongoDB'      },
+  { Icon: Wind,   label: 'Tailwind CSS' },
+  { Icon: Sparkles,   label: 'OpenAI API'   },
+  { Icon: GitBranch,   label: 'Git'          },
+  { Icon: Github,   label: 'GitHub'       },
+  { Icon: Network,   label: 'REST API'     },
+  { Icon: Send,  label: 'Postman'      },
 ] as const;
 
 const SEP = '✦';
@@ -190,9 +183,9 @@ const TechMarquee: React.FC = () => {
 
       {/* ── Track 2: Technologies → right ── */}
       <Track id="bs-track2" direction="right" durationSec={40}>
-        {TECH_ITEMS.map(({ mark, label }) => (
+        {TECH_ITEMS.map(({ Icon, label }) => (
           <li key={label} className="bs-item bs-item--tech">
-            <span className="bs-item__mark" aria-hidden="true">{mark}</span>
+            <span className="bs-item__mark" aria-hidden="true"><Icon size={16} strokeWidth={1.75} /></span>
             <span className="bs-item__label">{label.toUpperCase()}</span>
             <span className="bs-item__sep" aria-hidden="true">{SEP}</span>
           </li>

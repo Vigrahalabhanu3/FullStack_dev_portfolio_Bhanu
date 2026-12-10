@@ -1,6 +1,7 @@
+import BrandLogo from './BrandLogo';
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Code, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   activeSection: string;
@@ -58,10 +59,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           className="flex items-center gap-2 rounded-md transition-opacity duration-200 hover:opacity-80"
           aria-label="Bhanu Prasad — home"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-            <Code className="h-5 w-5" />
-          </div>
-          <span className="text-base font-bold text-slate-900">Bhanu</span>
+          <BrandLogo />
         </a>
 
         {/* Desktop links */}

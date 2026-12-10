@@ -4,79 +4,7 @@ import { useInView } from "react-intersection-observer";
 import { Award, Calendar, ExternalLink, TrendingUp, X, BookOpen } from "lucide-react";
 import SectionTitle from "../components/SectionTitle";
 
-interface Certification {
-  title: string;
-  provider: string;
-  year: string;
-  image: string;
-  link: string;
-}
-
-const certifications: Certification[] = [
-  {
-    title: "Build Your Own Static Website",
-    provider: "NXTwave",
-    year: "2024",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1751294750/Screenshot_2025-06-30_201451_svxc91.png",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1751294750/Screenshot_2025-06-30_201451_svxc91.png",
-  },
-  {
-    title: "Build Your Own Responsive Website",
-    provider: "NXTwave",
-    year: "2024",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1751297209/Screenshot_2025-03-20_100324_k1osrm.png",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1751297209/Screenshot_2025-03-20_100324_k1osrm.png",
-  },
-  {
-    title: "Build Your Own Dynamic Web Application",
-    provider: "NXTwave",
-    year: "2025",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1771222364/WhatsApp_Image_2026-02-16_at_11.41.49_lz6wo0.jpg",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1771222364/WhatsApp_Image_2026-02-16_at_11.41.49_lz6wo0.jpg",
-  },
-  {
-    title: "SQL Certification",
-    provider: "NXTwave",
-    year: "2024",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1751296180/Screenshot_2025-03-19_223342_wld48c.png",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1751296180/Screenshot_2025-03-19_223342_wld48c.png",
-  },
-  {
-    title: "Python Certification",
-    provider: "NXTwave",
-    year: "2025",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/e_background_removal/c_crop,ar_4:3,f_png/v1771221576/Screenshot_2026-02-16_at_11.28.15_AM_o0pgxm.png",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/e_background_removal/c_crop,ar_4:3,f_png/v1771221576/Screenshot_2026-02-16_at_11.28.15_AM_o0pgxm.png",
-  },
-  {
-    title: "Developer Foundations Certification",
-    provider: "NXTwave",
-    year: "2026",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1785525424/copy_of_screenshot_2026-08-01_at_124608_am_nitupr.png",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1785525424/copy_of_screenshot_2026-08-01_at_124608_am_nitupr.png",
-  },
-  {
-    title: "Responsive Website Design Using Flexbox",
-    provider: "NXTwave",
-    year: "2026",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1785525250/copy_of_screenshot_2026-08-01_at_124200_am_af43yh.png",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1785525250/copy_of_screenshot_2026-08-01_at_124200_am_af43yh.png",
-  },
-  {
-    title: "Node.js Certification",
-    provider: "NXTwave",
-    year: "2026",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1785524797/copy_of_screenshot_2026-08-01_at_123414_am_a42hbo.png",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1785524797/copy_of_screenshot_2026-08-01_at_123414_am_a42hbo.png",
-  },
-  {
-    title: "Intro to OS Certification",
-    provider: "NXTwave",
-    year: "2026",
-    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1785525931/copy_of_screenshot_2026-08-01_at_125434_am_jgp8qq.png",
-    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/v1785525931/copy_of_screenshot_2026-08-01_at_125434_am_jgp8qq.png",
-  },
-];
+import { certifications, type Certification } from '../data/certifications';
 
 const progressUrl =
   "https://learning.ccbp.in/progress/public?uid=36db577c-9a08-4d6a-98b2-2559e18cf120";
@@ -103,9 +31,9 @@ export default function Achievements() {
   const [filterYear, setFilterYear] = useState("All");
   const { ref, inView } = useInView({ threshold: 0.08, triggerOnce: true });
 
-  const years = ["All", ...Array.from(new Set(certifications.map((c) => c.year)))];
+  const years = ["All", ...Array.from(new Set(certifications.filter(c => c.provider !== "HackerRank").map((c) => c.year)))];
   const filteredCerts =
-    filterYear === "All" ? certifications : certifications.filter((c) => c.year === filterYear);
+    certifications.filter((c) => c.provider !== "HackerRank" && (filterYear === "All" || c.year === filterYear));
 
   return (
     <section className="section-container bg-slate-50/60" ref={ref} aria-label="Achievements">
@@ -121,7 +49,7 @@ export default function Achievements() {
           <h3 className="text-xl font-semibold text-slate-900">
             Certifications
             <span className="ml-2 rounded-full bg-blue-50 px-2.5 py-0.5 text-sm font-medium text-blue-700">
-              {certifications.length}
+              {certifications.filter(c => c.provider !== "HackerRank").length}
             </span>
           </h3>
 
