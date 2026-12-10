@@ -1,5 +1,6 @@
+import BrandLogo from './BrandLogo';
 import React from 'react';
-import { Github, Linkedin, Twitter, Mail, Code } from 'lucide-react';
+import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -51,10 +52,7 @@ const Footer: React.FC = () => {
           {/* Branding */}
           <div>
             <div className="mb-3 flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                <Code className="h-5 w-5" />
-              </div>
-              <span className="text-lg font-bold text-slate-900">Bhanu Prasad</span>
+          <BrandLogo />
             </div>
             <p className="text-sm leading-relaxed text-slate-500">
               MERN Stack Developer building full-stack web applications with clean code and

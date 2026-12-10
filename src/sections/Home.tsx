@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import CredentialOrbit from '../components/CredentialOrbit';
 import ResumeButton from '../components/ResumeButton';
 
 const container = {
@@ -42,10 +43,10 @@ const socials = [
 
 const Home: React.FC = () => {
   return (
-    <div className="section-container relative flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center gap-12 md:flex-row md:justify-between">
+    <div className="section-container relative flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center gap-12 lg:flex-row lg:justify-between">
       {/* Text content */}
       <motion.div
-        className="relative z-10 flex-1"
+        className="relative z-10 min-w-0 flex-1"
         variants={container}
         initial="hidden"
         animate="visible"
@@ -65,6 +66,7 @@ const Home: React.FC = () => {
           Bhanu
           <br />
           Prasad Vigrahala
+          <CredentialOrbit variant="trigger" />
         </motion.h1>
 
         <motion.p
@@ -111,29 +113,12 @@ const Home: React.FC = () => {
 
       {/* Profile image */}
       <motion.div
-        className="relative z-10 flex justify-center md:flex-none"
+        className="relative z-10 flex justify-center lg:flex-none"
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="relative">
-          {/* Subtle background ring */}
-          <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-blue-50 to-slate-100" />
-          {/* Image */}
-          <div className="relative h-64 w-64 overflow-hidden rounded-2xl sm:h-72 sm:w-72 md:h-80 md:w-80">
-            <img
-              src="https://res.cloudinary.com/dzu7g2yts/image/upload/v1769582764/53c68e46-6eae-45e6-bf9e-ea7a673a5dbb_tyulyb.jpg"
-              alt="Bhanu Prasad — MERN Stack Developer"
-              className="h-full w-full object-cover"
-              loading="eager"
-            />
-          </div>
-          {/* Available badge */}
-          <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-100 bg-white px-4 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm">
-            <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-400" style={{ animation: 'pulse-dot 2s ease-in-out infinite' }} />
-            Available for work
-          </div>
-        </div>
+        <CredentialOrbit variant="portrait" />
       </motion.div>
     </div>
   );
