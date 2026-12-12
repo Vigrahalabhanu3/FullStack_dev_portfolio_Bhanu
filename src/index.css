@@ -1050,3 +1050,60 @@ footer a[aria-label], #home a[aria-label] { min-width: 44px; min-height: 44px; }
   .lesson-focus-mode .native-lesson-header { padding-top: max(12px, env(safe-area-inset-top)); }
   .lesson-focus-mode .lesson-pagination { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
+
+/* Narrow phones: readable type and reflowing reference tables, without page overflow. */
+.native-lesson, .pdf-native-section, .lesson-code, .lesson-table-wrap, .pdf-comparison, .pdf-comparison > div { min-width: 0; max-width: 100%; }
+.native-lesson { overflow-x: hidden; }
+@media (max-width: 600px) {
+  .resources-page { width: 100%; padding-inline: 10px; }
+  .resource-header h1 { font-size: 23px; line-height: 1.35; }
+  .resource-header > div > p:last-child { font-size: 14px; }
+  .native-lesson-shell { width: 100%; min-width: 0; }
+  .native-lesson { width: 100%; font-size: 16px; line-height: 1.8; padding: 12px 14px 26px; }
+  .native-lesson > *, .pdf-native-section > * { max-width: 100%; }
+  .native-lesson p { margin-block: 16px; }
+  .native-lesson h3 { font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+  .native-lesson .pdf-section-heading { font-size: 20px; gap: 9px; }
+  .pdf-section-heading strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .pdf-section-heading > div { gap: 2px; }
+  .pdf-section-heading img { width: 24px; height: 24px; }
+  .pdf-comparison { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pdf-comparison > div { padding: 13px; font-size: 16px; line-height: 1.8; }
+  .pdf-comparison li { margin-block: 10px; }
+  .pdf-note { padding: 12px; }
+  .pdf-note > strong { font-size: 14px; }
+  .lesson-inline-code { font-size: .9em; white-space: normal; overflow-wrap: anywhere; }
+  .lesson-code pre { padding: 12px; font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .lesson-code code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
+  .native-lesson .lesson-table-wrap { overflow: visible; }
+  .native-lesson table, .native-lesson tbody { display: block; width: 100%; min-width: 0; }
+  .native-lesson thead { position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); overflow: hidden; }
+  .native-lesson tbody { display: grid; gap: 12px; }
+  .native-lesson tr { display: block; border: 1px solid #e2e8f0; border-top: 3px solid var(--section-color); border-radius: 8px; padding: 4px 12px; }
+  .native-lesson td { display: block; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid #edf1f6; font-size: 15px; line-height: 1.75; overflow-wrap: anywhere; }
+  .native-lesson td:last-child { border-bottom: 0; }
+  .native-lesson td::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--section-color); font-weight: 650; font-size: 12px; }
+  .native-lesson tr:nth-child(even) td { background: transparent; }
+  .lesson-tags { gap: 7px; }
+  .lesson-tags span { font-size: 13px; }
+  .lesson-pagination { padding: 9px 12px; }
+  .lesson-pagination-title { display: none; }
+  .lesson-pagination small { font-size: 12px; font-weight: 600; color: #2563eb; margin: 0; }
+  .native-lesson-header { padding: 10px 14px; }
+  .native-lesson-header > p { font-size: 11px; }
+  .native-lesson-header > p > span { flex-shrink: 0; }
+  .native-lesson-header > h2 { font-size: 16px; line-height: 1.4; margin-top: 6px; }
+  .exit-reading-button { min-height: 40px; padding: 6px 10px; margin-bottom: 8px; }
+  .lesson-focus-mode .native-lesson { padding-inline: 16px; }
+  .native-lesson-cover .pdf-native-section:first-child > h3 { font-size: 25px; }
+  .pdf-page-footer { flex-wrap: wrap; font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .resources-page { padding-inline: 8px; }
+  .resource-header > div > p:last-child { display: none; }
+  .resource-header { margin-bottom: 16px; }
+  .native-lesson-shell { border-radius: 10px; }
+  .native-lesson { padding-inline: 12px; }
+  .reading-view-toolbar { gap: 6px; }
+  .reading-view-toolbar button { font-size: 11px; padding-inline: 8px; }
+}
