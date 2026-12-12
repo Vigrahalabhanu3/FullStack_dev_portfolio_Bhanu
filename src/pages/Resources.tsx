@@ -1,8 +1,10 @@
 import { Fragment, useEffect, useState, useRef, type CSSProperties } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocation } from 'react-router-dom';
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, ArrowUpRight, PanelLeftClose, PanelLeftOpen, Maximize2, Minimize2, X, Lightbulb, Check, AlertTriangle, Code2, Star, Info } from 'lucide-react';
 import Layout from '../components/Layout';
-import { readingMaterial, type ReadingBlock } from '../data/readingMaterial';
+import RoadmapContent from '../components/RoadmapContent';
+import { roadmapPages } from '../data/engineeringRoadmap';
+import { readingMaterial as fullStackMaterial, type ReadingBlock } from '../data/readingMaterial';
 
 const sections = [
   { name: 'HTML', color: '#6d28d9', tint: '#f1ebfc', icons: ['html5'] },
@@ -69,6 +71,11 @@ function LessonContent({ blocks, page }: { blocks: ReadingBlock[]; page: number 
 
 export default function Resources() {
   const { page: pageParam } = useParams();
+  const { pathname } = useLocation();
+  const isRoadmap = pathname.startsWith('/resources/software-engineering');
+  const readingMaterial = isRoadmap ? roadmapPages : fullStackMaterial;
+  const guidePath = isRoadmap ? '/resources/software-engineering' : '/resources/full-stack';
+  const guideTitle = isRoadmap ? 'Practical Software Engineering Roadmap' : 'Full Stack Web Development';
   const [guideOpen, setGuideOpen] = useState(() => window.matchMedia('(min-width: 901px)').matches);
   const [focused, setFocused] = useState(false);
   const readerRef = useRef<HTMLElement>(null);
@@ -101,12 +108,12 @@ export default function Resources() {
 
   return <Layout>
     <div className="resources-page">
-      <Link to="/" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-blue-600"><ArrowLeft size={16} />Back to portfolio</Link>
+      <Link to="/resources" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-blue-600"><ArrowLeft size={16} />All free resources</Link>
       <header className="resource-header">
         <div>
           <p className="section-label mb-3"><BookOpen size={15} />Free Resources</p>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Full Stack Web Development</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-base">From browser fundamentals to backend development. Clear explanations, practical examples and quick references, one page at a time.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{guideTitle}</h1>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-base">{isRoadmap ? 'Go from curious coder to confident software engineer. Six practical stages, relevant tools and four real-world project ideas.' : 'From browser fundamentals to backend development. Clear explanations, practical examples and quick references, one page at a time.'}</p>
         </div>
       </header>
       <div className="reading-view-toolbar">
@@ -115,20 +122,20 @@ export default function Resources() {
       </div>
       <div className={`resource-library native-resource-library ${guideOpen ? '' : 'guide-is-closed'}`}>
         <aside id="learning-guide" className="resource-topics native-resource-topics" hidden={!guideOpen}>
-          <div className="border-b border-slate-100 p-5"><span className="text-[10px] font-bold uppercase tracking-widest text-blue-600">Your learning guide</span><button className="guide-close-button" onClick={() => setGuideOpen(false)} aria-label="Close learning guide"><X size={17} /></button><h2 className="mt-2 font-semibold text-slate-900">Inside this guide</h2><p className="mt-1 text-xs text-slate-500">14 pages · Read at your own pace</p></div>
+          <div className="border-b border-slate-100 p-5"><span className="text-[10px] font-bold uppercase tracking-widest text-blue-600">Your learning guide</span><button className="guide-close-button" onClick={() => setGuideOpen(false)} aria-label="Close learning guide"><X size={17} /></button><h2 className="mt-2 font-semibold text-slate-900">Inside this guide</h2><p className="mt-1 text-xs text-slate-500">{readingMaterial.length} pages · Read at your own pace</p></div>
           <nav aria-label="Reading material pages" className="resource-chapter-list">
-            {readingMaterial.map((item, index) => <Link key={item.title} to={`/resources/full-stack/${index + 1}`} onClick={() => { if (window.matchMedia('(max-width: 900px)').matches) { setGuideOpen(false); setFocused(true); } }} aria-current={page === index + 1 ? 'page' : undefined} className={`resource-topic ${page === index + 1 ? 'resource-topic-active' : ''}`}>
+            {readingMaterial.map((item, index) => <Link key={item.title} to={`${guidePath}/${index + 1}`} onClick={() => { if (window.matchMedia('(max-width: 900px)').matches) { setGuideOpen(false); setFocused(true); } }} aria-current={page === index + 1 ? 'page' : undefined} className={`resource-topic ${page === index + 1 ? 'resource-topic-active' : ''}`}>
               <span className="resource-topic-number">{String(index + 1).padStart(2, '0')}</span><span className="min-w-0 flex-1 text-xs font-medium leading-relaxed">{item.title}</span><ArrowUpRight size={12} className="shrink-0" />
             </Link>)}
           </nav>
         </aside>
         <section ref={readerRef} className={`native-lesson-shell ${focused ? 'lesson-focus-mode' : ''}`} role={focused ? 'dialog' : 'region'} aria-modal={focused || undefined} aria-label="Reading material">
           {lesson ? <>
-            <div className="native-lesson-header">{focused && <button className="exit-reading-button" onClick={() => setFocused(false)}><Minimize2 size={16} />Exit full screen</button>}<p>Full Stack Web Development<span>Page {page} of {readingMaterial.length}</span></p><h2>{lesson.title}</h2></div>
-            <article className={`native-lesson ${page === 1 ? 'native-lesson-cover' : ''}`} key={page} aria-label={lesson.title}>{<LessonContent blocks={lesson.blocks} page={page} />}</article>
+            <div className="native-lesson-header">{focused && <button className="exit-reading-button" onClick={() => setFocused(false)}><Minimize2 size={16} />Exit full screen</button>}<p>{guideTitle}<span>Page {page} of {readingMaterial.length}</span></p><h2>{lesson.title}</h2></div>
+            <article className={`native-lesson ${page === 1 && !isRoadmap ? 'native-lesson-cover' : ''}`} key={page} aria-label={lesson.title}>{isRoadmap ? <RoadmapContent page={page} /> : <LessonContent blocks={fullStackMaterial[page - 1].blocks} page={page} />}</article>
             <nav className="lesson-pagination" aria-label="Lesson navigation">
-              {page > 1 ? <Link to={`/resources/full-stack/${page - 1}`}><ChevronLeft size={16} /><span><small>Previous page</small><span className="lesson-pagination-title">{readingMaterial[page - 2].title}</span></span></Link> : <span />}
-              {page < readingMaterial.length ? <Link to={`/resources/full-stack/${page + 1}`} className="text-right"><span><small>Next page</small><span className="lesson-pagination-title">{readingMaterial[page].title}</span></span><ChevronRight size={16} /></Link> : <Link to="/resources">Back to overview<ChevronRight size={16} /></Link>}
+              {page > 1 ? <Link to={`${guidePath}/${page - 1}`}><ChevronLeft size={16} /><span><small>Previous page</small><span className="lesson-pagination-title">{readingMaterial[page - 2].title}</span></span></Link> : <span />}
+              {page < readingMaterial.length ? <Link to={`${guidePath}/${page + 1}`} className="text-right"><span><small>Next page</small><span className="lesson-pagination-title">{readingMaterial[page].title}</span></span><ChevronRight size={16} /></Link> : <Link to="/resources">Back to overview<ChevronRight size={16} /></Link>}
             </nav>
           </> : <div className="p-8"><h2 className="text-xl font-bold">Page not found</h2><Link to="/resources" className="mt-4 inline-block text-blue-600">Return to the guide</Link></div>}
         </section>

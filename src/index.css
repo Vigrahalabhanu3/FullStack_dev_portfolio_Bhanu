@@ -1107,3 +1107,39 @@ footer a[aria-label], #home a[aria-label] { min-width: 44px; min-height: 44px; }
   .reading-view-toolbar { gap: 6px; }
   .reading-view-toolbar button { font-size: 11px; padding-inline: 8px; }
 }
+
+.resource-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; max-width: 1000px; }
+.resource-book { min-width: 0; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 20px; background: white; transition: transform .2s, box-shadow .2s; }
+.resource-book:hover { transform: translateY(-4px); box-shadow: 0 16px 40px #0f172a0b; }
+.resource-book-cover { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-height: 280px; padding: 28px; background: #eff6ff; color: #1d4ed8; border-left: 8px solid #bfdbfe; }
+.resource-book-purple .resource-book-cover { color: #6d28d9; background: #f5f3ff; border-color: #ddd6fe; }
+.resource-book-cover > span { font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.resource-book-cover h2 { font-family: 'Poppins', sans-serif; font-size: clamp(22px, 2.5vw, 30px); line-height: 1.35; font-weight: 700; color: #0f172a; }
+.resource-book-cover p { font-size: 13px; line-height: 1.7; }
+.resource-book-description { padding: 24px; }
+.resource-book-description > span { color: #64748b; font-size: 11px; }
+.resource-book-description > p { margin-block: 10px 20px; color: #475569; font-size: 14px; line-height: 1.8; }
+.resource-book-description > strong { display: flex; align-items: center; gap: 8px; color: #2563eb; font-size: 13px; }
+.roadmap-content { --roadmap-color: #2563eb; }
+.roadmap-stage-heading { display: flex; align-items: flex-start; gap: 12px; margin: 20px 0 16px; }
+.roadmap-stage-heading > span { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; background: var(--roadmap-color); border-radius: 10px; color: white; font-weight: 700; }
+.native-lesson .roadmap-content h2 { font-family: 'Poppins', sans-serif; color: #0f172a; font-size: 23px; line-height: 1.5; margin: 0; padding: 0; border: 0; }
+.roadmap-intro { color: #64748b; font-style: italic; }
+.roadmap-topic { margin-top: 30px; }
+.native-lesson .roadmap-content h3 { display: flex; align-items: flex-start; gap: 9px; font-size: 17px; color: var(--roadmap-color); }
+.roadmap-topic h3 > svg { flex-shrink: 0; margin-top: 3px; }
+.roadmap-topic ul { padding-left: 22px; list-style: disc; }
+.roadmap-topic li { margin: 10px 0; line-height: 1.85; }
+.roadmap-topic li::marker { color: var(--roadmap-color); }
+.roadmap-tools { margin-top: 28px; padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
+.roadmap-tools h3 { margin-top: 0; }
+.roadmap-tools > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.roadmap-tools > div > span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: white; font-size: 12px; line-height: 1.5; }
+.roadmap-tools img { object-fit: contain; }
+.roadmap-flow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; font-size: 10px; color: #64748b; }
+.roadmap-flow > span { display: flex; align-items: center; gap: 8px; }
+.roadmap-projects { display: grid; gap: 18px; margin-top: 24px; }
+.roadmap-projects > section { padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; }
+@media (max-width: 600px) { .resource-books { grid-template-columns: minmax(0, 1fr); gap: 20px; } .resource-book-cover { min-height: 240px; padding: 24px; } .native-lesson .roadmap-content h2 { font-size: 21px; } .roadmap-tools { padding: 12px; } .roadmap-projects > section { padding: 16px; } }
+.roadmap-tools > div > span { min-height: 38px; }
+.roadmap-tools img { flex-shrink: 0; width: 20px; height: 20px; object-fit: contain; }

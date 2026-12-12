@@ -10,6 +10,7 @@ import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Achievements from './sections/Achievements';
 import Contact from './sections/Contact';
+import ResourceLibrary from './pages/ResourceLibrary';
 import Resources from './pages/Resources';
 import NotFound from './pages/NotFound';
 
@@ -83,7 +84,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<PortfolioPage />} />
-        <Route path="/resources" element={<Resources />} />
+        <Route path="/resources" element={<ResourceLibrary />} />
+        <Route path="/resources/software-engineering/:page" element={<Resources />} />
         <Route path="/resources/full-stack/:page" element={<Resources />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
