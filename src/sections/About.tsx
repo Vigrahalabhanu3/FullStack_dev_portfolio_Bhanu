@@ -27,7 +27,7 @@ const About: React.FC = () => {
     { number: '5+', text: 'Projects Built' },
     { number: '2+', text: 'Years Experience' },
     { number: '10+', text: 'Technologies' },
-    { number: '9', text: 'Certifications' },
+    { number: '10', text: 'Certifications' },
   ];
 
   const values = [

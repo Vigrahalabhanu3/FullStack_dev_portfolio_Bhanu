@@ -40,7 +40,7 @@ export default function Achievements() {
       <SectionTitle
         title="Achievements"
         highlight="Achievements"
-        subtitle="Certifications earned and learning milestones reached through the NXTwave / CCBP program"
+        subtitle="Certifications and learning milestones from FutureSkills Prime, nasscom and NxtWave"
       />
 
       {/* ── CERTIFICATIONS ── */}
@@ -112,7 +112,7 @@ export default function Achievements() {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-white/90 px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur-sm">
                     <Calendar className="h-3 w-3 text-blue-600" />
-                    {cert.year}
+                    {cert.year}{cert.distinction ? ` · ${cert.distinction}` : ""}
                   </div>
                   <div className="absolute bottom-3 left-3 right-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow">
@@ -246,8 +246,7 @@ export default function Achievements() {
                     {selectedCert.title}
                   </h3>
                   <p className="mb-6 text-sm leading-relaxed text-slate-500">
-                    Verified certification earned through hands-on coursework and structured learning
-                    in modern web development.
+                    {selectedCert.distinction ? `${selectedCert.distinction} category certificate for clearing the Full Stack Web Development Hybrid Training Program assessment. Issued ${selectedCert.issuedOn}.` : "Verified certification earned through hands-on coursework and structured learning in modern web development."}
                   </p>
                   <a
                     href={selectedCert.link}
