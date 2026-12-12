@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -8,15 +9,17 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Achievements', href: '#achievements' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '/#home' },
+  { name: 'About', href: '/#about' },
+  { name: 'Skills', href: '/#skills' },
+  { name: 'Projects', href: '/#projects' },
+  { name: 'Achievements', href: '/#achievements' },
+  { name: 'Contact', href: '/#contact' },
+  { name: 'Free Resources', href: '/resources' },
 ];
 
 const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -27,10 +30,11 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   }, []);
 
   const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith('/#') || pathname !== '/') return;
     event.preventDefault();
     setIsOpen(false);
 
-    const target = document.querySelector<HTMLElement>(href);
+    const target = document.querySelector<HTMLElement>(href.slice(1));
     if (target) {
       const navbarOffset = 80;
       const top = target.getBoundingClientRect().top + window.scrollY - navbarOffset;
@@ -54,8 +58,8 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, '#home')}
+          href="/#home"
+          onClick={(e) => handleNavClick(e, '/#home')}
           className="flex items-center gap-2 rounded-md transition-opacity duration-200 hover:opacity-80"
           aria-label="Bhanu Prasad — home"
         >
@@ -65,7 +69,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         {/* Desktop links */}
         <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
+            const isActive = link.href === '/resources' ? pathname.startsWith('/resources') : pathname === '/' && activeSection === link.href.substring(2);
             return (
               <a
                 key={link.name}
@@ -137,7 +141,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               }}
             >
               {navLinks.map((link) => {
-                const isActive = activeSection === link.href.substring(1);
+                const isActive = link.href === '/resources' ? pathname.startsWith('/resources') : pathname === '/' && activeSection === link.href.substring(2);
                 return (
                   <motion.a
                     key={link.name}

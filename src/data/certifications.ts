@@ -4,9 +4,22 @@ export interface Certification {
   year: string;
   image: string;
   link: string;
+  credentialId?: string;
+  issuedOn?: string;
+  distinction?: string;
 }
 
 export const certifications: Certification[] = [
+  {
+    title: "Full Stack Web Development Hybrid Training Program",
+    provider: "FutureSkills Prime · nasscom",
+    year: "2026",
+    issuedOn: "12 December 2026",
+    distinction: "Gold",
+    credentialId: "FSP/2026/12/10581175",
+    image: "https://res.cloudinary.com/dzu7g2yts/image/upload/f_auto,q_auto/v1797076273/clouddrop/jmcjtkqwrqhmqz2ylm26.png",
+    link: "https://res.cloudinary.com/dzu7g2yts/image/upload/f_auto,q_auto/v1797076273/clouddrop/jmcjtkqwrqhmqz2ylm26.png",
+  },
   {
     title: "Software Engineer Intern",
     provider: "HackerRank",

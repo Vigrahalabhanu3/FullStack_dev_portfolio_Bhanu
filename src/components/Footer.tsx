@@ -3,12 +3,13 @@ import React from 'react';
 import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Achievements', href: '#achievements' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '/#home' },
+  { name: 'About', href: '/#about' },
+  { name: 'Skills', href: '/#skills' },
+  { name: 'Projects', href: '/#projects' },
+  { name: 'Achievements', href: '/#achievements' },
+  { name: 'Contact', href: '/#contact' },
+  { name: 'Free Resources', href: '/resources' },
 ];
 
 const socials = [
@@ -36,8 +37,9 @@ const socials = [
 
 const Footer: React.FC = () => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith('/#') || window.location.pathname !== '/') return;
     e.preventDefault();
-    const target = document.querySelector<HTMLElement>(href);
+    const target = document.querySelector<HTMLElement>(href.slice(1));
     if (target) {
       const offset = 80;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
